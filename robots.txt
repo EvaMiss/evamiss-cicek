@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://evamisscicek.netlify.app/sitemap.xml
+Sitemap: https://evamisscicek.vercel.app/sitemap.xml
