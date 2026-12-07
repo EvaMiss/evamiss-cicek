@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://evamisscicek.netlify.app/sitemap.xml
