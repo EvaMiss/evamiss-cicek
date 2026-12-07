@@ -35,7 +35,9 @@
       "image": [
         "https://evamisscicek.netlify.app/wall.jpg",
         "https://evamisscicek.netlify.app/foto6.jpg",
-        "https://evamisscicek.netlify.app/foto1.jpg"
+        "https://evamisscicek.netlify.app/images/evamiss-08.jpg",
+        "https://evamisscicek.netlify.app/images/evamiss-20.jpg",
+        "https://evamisscicek.netlify.app/images/evamiss-01.jpg"
       ],
       "telephone": "+905073036707",
       "email": "evamisscicek@gmail.com",
@@ -65,9 +67,12 @@
         /* --- TASARIM AYARLARI --- */
         :root {
             --primary-color: #C08261; /* Toprak tonu */
+            --primary-dark: #a06647;
             --bg-color: #F9F7F2; /* Krem */
             --whatsapp-green: #25D366;
+            --whatsapp-dark: #128C7E;
             --text-dark: #2C3E50;
+            --text-muted: #666;
         }
 
         html { scroll-behavior: smooth; } /* Yumuşak Kaydırma */
@@ -82,12 +87,15 @@
             overflow-x: hidden; /* Yatay taşmayı engelle */
         }
 
+        body.no-scroll { overflow: hidden; }
+
         h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--text-dark); }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
 
         /* HEADER */
         header {
             background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
             padding: 1rem 5%;
             position: fixed; width: 100%; top: 0; z-index: 1000;
             display: flex; justify-content: space-between; align-items: center;
@@ -95,7 +103,7 @@
             transition: 0.3s;
         }
         /* Aşağı kaydırınca header küçülsün efekti için JS ile eklenecek class */
-        header.scrolled { padding: 0.5rem 5%; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        header.scrolled { padding: 0.6rem 5%; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
 
         .logo { font-size: 1.4rem; font-weight: 700; color: var(--text-dark); letter-spacing: 2px; text-transform: uppercase; }
         
@@ -128,7 +136,7 @@
             justify-content: flex-end; 
             align-items: center; 
             text-align: center; 
-            padding-bottom: 100px;
+            padding: 0 1.5rem 100px;
             /* Parallax efekti: Resim arkada sabit kalsın */
             background-attachment: fixed; 
         }
@@ -165,7 +173,7 @@
             transition: 0.3s;
             animation: fadeInUp 1.8s ease-out;
         }
-        .btn-whatsapp:hover { background-color: #128C7E; transform: translateY(-5px) scale(1.05); }
+        .btn-whatsapp:hover { background-color: var(--whatsapp-dark); transform: translateY(-5px) scale(1.05); }
 
         /* SABİT WHATSAPP BUTONU (Pulse Efekti) */
         .float-wa {
@@ -175,7 +183,7 @@
             display: flex; align-items: center; justify-content: center;
             animation: pulse 2s infinite;
         }
-        .float-wa:hover { background-color: #128C7E; animation: none; transform: scale(1.1); }
+        .float-wa:hover { background-color: var(--whatsapp-dark); animation: none; transform: scale(1.1); }
 
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
@@ -184,10 +192,10 @@
         }
 
         /* BÖLÜMLER GENEL */
-        section { padding: 5rem 10%; }
+        section { padding: 5rem 8%; }
 
         /* HAKKIMIZDA */
-        .about-container { display: flex; align-items: center; gap: 4rem; }
+        .about-container { display: flex; align-items: center; gap: 4rem; max-width: 1200px; margin: 0 auto; }
         .about-text { flex: 1; }
         .about-text p { margin-bottom: 1.5rem; font-size: 1.05rem; color: #555; text-align: justify; }
         .about-img { flex: 1; position: relative; }
@@ -202,42 +210,404 @@
         .text-link {
             color: var(--primary-color); font-weight: bold; text-decoration: underline;
         }
-        .text-link:hover { color: #a06040; }
+        .text-link:hover { color: var(--primary-dark); }
+
+        /* GALERİ BAŞLIK & FİLTRELER */
+        .gallery-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 2rem;
+        }
+        .gallery-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.75rem;
+        }
+        .gallery-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-bottom: 2.5rem;
+        }
+        .filter-btn {
+            border: 1.5px solid rgba(192, 130, 97, 0.35);
+            background: white;
+            color: var(--text-dark);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .filter-btn .filter-count {
+            font-size: 0.78rem;
+            background: rgba(192, 130, 97, 0.14);
+            color: var(--primary-dark);
+            padding: 1px 7px;
+            border-radius: 20px;
+            transition: all 0.25s ease;
+        }
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        .filter-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 6px 18px rgba(192, 130, 97, 0.3);
+        }
+        .filter-btn.active .filter-count {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+        }
 
         /* GALERİ GRID */
         .gallery-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;
-            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            max-width: 1320px;
+            margin: 0 auto;
         }
         .card { 
-            background: white; border-radius: 8px; overflow: hidden; 
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05); 
-            transition: all 0.4s ease;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden; 
+            box-shadow: 0 6px 22px rgba(0,0,0,0.06); 
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            animation: cardFadeIn 0.35s ease both;
         }
-        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 16px 32px rgba(0,0,0,0.11); }
         
-        .card img { width: 100%; height: 400px; object-fit: cover; transition: 0.5s; }
-        .card:hover img { transform: scale(1.05); } /* Resim hafif yakınlaşsın */
+        .card-img-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            background: #efeae2;
+            cursor: zoom-in;
+        }
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.55s ease;
+        }
+        .card:hover .card-img-wrap img { transform: scale(1.06); }
 
-        .card-info { padding: 1.5rem; text-align: center; }
-        .card-info h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
-        .card-info p { font-size: 0.9rem; color: #666; margin-bottom: 1rem; }
-        .btn-small { font-size: 0.8rem; text-decoration: underline; color: var(--primary-color); font-weight: bold;}
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--text-dark);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .card-zoom-hint {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.55);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.25s ease;
+        }
+        .card:hover .card-zoom-hint {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .card-info {
+            padding: 1.25rem 1.35rem 1.35rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .card-info h3 {
+            font-size: 1.12rem;
+            margin-bottom: 0.4rem;
+            line-height: 1.35;
+        }
+        .card-info p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+        .card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .btn-card-zoom {
+            background: transparent;
+            border: 1px solid rgba(44, 62, 80, 0.2);
+            color: var(--text-dark);
+            padding: 7px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-card-zoom:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        .btn-card-wa {
+            background: var(--whatsapp-green);
+            color: white;
+            padding: 7px 15px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.25s;
+        }
+        .btn-card-wa:hover {
+            background: var(--whatsapp-dark);
+            transform: translateY(-1px);
+        }
+
+        /* DAHA FAZLA GÖSTER BUTONU */
+        .gallery-more-wrap {
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+        .btn-show-more {
+            background: white;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary-color);
+            padding: 13px 34px;
+            border-radius: 50px;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-show-more:hover {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 8px 20px rgba(192, 130, 97, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* LIGHTBOX (BÜYÜTME MODALI) */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 15, 18, 0.92);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .lightbox.open {
+            display: flex;
+            animation: lbFade 0.2s ease;
+        }
+        @keyframes lbFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .lightbox-dialog {
+            position: relative;
+            max-width: 960px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .lightbox-img-box {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox-img-box img {
+            max-height: 70vh;
+            max-width: 100%;
+            border-radius: 10px;
+            object-fit: contain;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            user-select: none;
+        }
+        .lightbox-close {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.14);
+            color: white;
+            font-size: 1.35rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            z-index: 2010;
+        }
+        .lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.14);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            z-index: 2010;
+        }
+        .lightbox-nav:hover { background: var(--primary-color); }
+        .lightbox-prev { left: 18px; }
+        .lightbox-next { right: 18px; }
+
+        .lightbox-caption {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 1rem 1.4rem;
+            width: 100%;
+            max-width: 680px;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .lightbox-meta { flex: 1; min-width: 220px; }
+        .lightbox-meta-top {
+            font-size: 0.78rem;
+            color: #e6b89c;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .lightbox-meta h3 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+        .lightbox-meta p {
+            color: #d6d6d6;
+            font-size: 0.88rem;
+        }
+        .lightbox-wa-btn {
+            background: var(--whatsapp-green);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+        }
+        .lightbox-wa-btn:hover { background: var(--whatsapp-dark); transform: translateY(-2px); }
 
         /* FOOTER */
         footer { background-color: #222; color: #aaa; padding: 3rem; text-align: center; font-size: 0.9rem; }
+        footer h3 { color: white; }
         footer a { color: #ddd; transition: 0.3s; }
         footer a:hover { color: var(--primary-color); }
         .footer-address { margin-top: 10px; display: inline-block; border-bottom: 1px dashed #555; padding-bottom: 2px; }
 
         /* MOBİL UYUMLULUK */
         @media (max-width: 768px) {
-            .hero { background-position: center; }
+            section { padding: 3.5rem 5%; }
+            .hero { background-position: center; background-attachment: scroll; }
+            .hero h1 { font-size: 1.2rem; }
             nav { display: none; }
-            .logo { margin-right: auto; }
+            .logo { margin-right: auto; font-size: 1.2rem; }
             .social-icons { margin-left: auto; }
-            .about-container { flex-direction: column; }
+            .about-container { flex-direction: column; gap: 2.5rem; }
             .about-img img { box-shadow: 10px 10px 0px var(--primary-color); }
+            .gallery-header h2 { font-size: 1.8rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+            .card-info { padding: 0.85rem 0.7rem 0.95rem; }
+            .card-info h3 { font-size: 0.95rem; }
+            .card-info p { font-size: 0.78rem; margin-bottom: 0.7rem; }
+            .card-actions { flex-direction: column; gap: 0.45rem; }
+            .btn-card-zoom, .btn-card-wa { width: 100%; justify-content: center; padding: 7px 10px; font-size: 0.78rem; }
+            .card-zoom-hint { display: none; }
+            .filter-btn { padding: 0.48rem 0.9rem; font-size: 0.82rem; }
+            .lightbox { padding: 1rem; }
+            .lightbox-img-box img { max-height: 58vh; }
+            .lightbox-nav { width: 40px; height: 40px; font-size: 1rem; }
+            .lightbox-prev { left: 8px; }
+            .lightbox-next { right: 8px; }
+            .lightbox-caption { padding: 0.85rem 1rem; }
+            .lightbox-wa-btn { width: 100%; justify-content: center; }
+        }
+
+        @media (max-width: 420px) {
+            .gallery-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+            .card-actions { flex-direction: row; }
         }
     </style>
 </head>
@@ -254,10 +624,10 @@
         </nav>
         
         <div class="social-icons">
-            <a href="https://www.instagram.com/evamiss_cicek/" target="_blank" title="Instagram">
+            <a href="https://www.instagram.com/evamiss_cicek/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Evamiss Çiçek Instagram">
                 <i class="fab fa-instagram"></i>
             </a>
-            <a href="https://www.tiktok.com/@evamiss_cicek?_r=1&_t=ZS-93NG69H75Nt" target="_blank" title="TikTok">
+            <a href="https://www.tiktok.com/@evamiss_cicek?_r=1&_t=ZS-93NG69H75Nt" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="Evamiss Çiçek TikTok">
                 <i class="fab fa-tiktok"></i>
             </a>
         </div>
@@ -266,7 +636,7 @@
     <section class="hero">
         <h1>Konya Meram | Özel Tasarım Çiçekçilik</h1>
         
-        <a href="https://wa.me/905073036707?text=Merhaba,%20çiçek%20siparişi%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="btn-whatsapp">
+        <a href="https://wa.me/905073036707?text=Merhaba,%20çiçek%20siparişi%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
             <i class="fab fa-whatsapp"></i> WhatsApp ile İletişime Geç
         </a>
     </section>
@@ -294,72 +664,47 @@
                 </p>
                 <br>
                 <p style="font-weight: bold; color: var(--primary-color);">
-                    📍 <a href="https://www.google.com/maps/search/?api=1&query=Alpaslan%2C+Karaman+Cd.+No%3A+416%2FD%2C+42010+Meram%2FKonya" target="_blank" class="text-link">Alpaslan, Karaman Cd. No: 416/D, 42010 Meram/Konya</a>
+                    📍 <a href="https://www.google.com/maps/search/?api=1&query=Alpaslan%2C+Karaman+Cd.+No%3A+416%2FD%2C+42010+Meram%2FKonya" target="_blank" rel="noopener noreferrer" class="text-link">Alpaslan, Karaman Cd. No: 416/D, 42010 Meram/Konya</a>
                 </p>
             </div>
         </div>
     </section>
 
     <section id="gallery">
-        <h2 style="text-align: center;" data-aos="fade-up">Koleksiyonumuz</h2>
-        <div class="gallery-grid">
-            
-            <div class="card" data-aos="fade-up" data-aos-delay="100">
-                <img src="foto1.jpg" alt="Konya isteme ve nişan beyaz gül buketi - Evamiss Çiçek" loading="lazy">
-                <div class="card-info">
-                    <h3>İsteme & Nişan Buketleri</h3>
-                    <p>En özel gününüz için zarif beyaz güller.</p>
-                    <a href="https://wa.me/905073036707" class="btn-small">Fiyat Sor →</a>
-                </div>
-            </div>
-
-            <div class="card" data-aos="fade-up" data-aos-delay="200">
-                <img src="foto2.jpg" alt="Konya Meram taze mevsim çiçekleri karışık buket - Evamiss Çiçek" loading="lazy">
-                <div class="card-info">
-                    <h3>Mevsim Buketleri</h3>
-                    <p>Rengarenk ve taze mevsim çiçekleri.</p>
-                    <a href="https://wa.me/905073036707" class="btn-small">Fiyat Sor →</a>
-                </div>
-            </div>
-
-            <div class="card" data-aos="fade-up" data-aos-delay="300">
-                <img src="foto5.jpg" alt="Özel tasarım kutu gül aranjmanı - Evamiss Çiçek Konya" loading="lazy">
-                <div class="card-info">
-                    <h3>Kutu Güller</h3>
-                    <p>Modern ve şık kutu tasarımları.</p>
-                    <a href="https://wa.me/905073036707" class="btn-small">Fiyat Sor →</a>
-                </div>
-            </div>
-
-            <div class="card" data-aos="fade-up" data-aos-delay="100">
-                <img src="foto4.jpg" alt="Doğal papatya buketi - Evamiss Çiçek Konya Meram" loading="lazy">
-                <div class="card-info">
-                    <h3>Doğal Papatyalar</h3>
-                    <p>Sadeliği sevenler için en doğal tercih.</p>
-                    <a href="https://wa.me/905073036707" class="btn-small">Fiyat Sor →</a>
-                </div>
-            </div>
-            
-            <div class="card" data-aos="fade-up" data-aos-delay="200">
-                <img src="foto7.jpg" alt="Butik kırmızı ve siyah gül özel tasarım buket - Evamiss Çiçek" loading="lazy">
-                <div class="card-info">
-                    <h3>Butik Tasarımlar</h3>
-                    <p>Siyahın asaleti ve kırmızının tutkusu.</p>
-                    <a href="https://wa.me/905073036707" class="btn-small">Fiyat Sor →</a>
-                </div>
-            </div>
-
-            <div class="card" data-aos="fade-up" data-aos-delay="300">
-                <img src="foto3.jpg" alt="Konya organizasyon ve kutlama balon süsleme - Evamiss Çiçek" loading="lazy">
-                <div class="card-info">
-                    <h3>Organizasyon & Süsleme</h3>
-                    <p>Kutlamalarınız için balon ve süsleme.</p>
-                    <a href="https://wa.me/905073036707" class="btn-small">Fiyat Sor →</a>
-                </div>
-            </div>
-
+        <div class="gallery-header" data-aos="fade-up">
+            <h2>Koleksiyonumuz</h2>
+            <p>Güncel özel tasarım buketlerimiz ve aranjmanlarımız. Fotoğraflara tıklayarak büyütebilir veya beğendiğiniz modeli tek tıkla WhatsApp'tan sorabilirsiniz.</p>
         </div>
+
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Koleksiyon kategorileri"></div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+
+        <div class="gallery-more-wrap" id="gallery-more-wrap"></div>
     </section>
+
+    <!-- LIGHTBOX MODALI -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoğraf önizleme">
+        <button class="lightbox-close" id="lb-close" aria-label="Kapat"><i class="fas fa-times"></i></button>
+        <button class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Önceki fotoğraf"><i class="fas fa-chevron-left"></i></button>
+        <button class="lightbox-nav lightbox-next" id="lb-next" aria-label="Sonraki fotoğraf"><i class="fas fa-chevron-right"></i></button>
+
+        <div class="lightbox-dialog">
+            <div class="lightbox-img-box">
+                <img id="lb-img" src="" alt="">
+            </div>
+            <div class="lightbox-caption">
+                <div class="lightbox-meta">
+                    <div class="lightbox-meta-top" id="lb-meta-top"></div>
+                    <h3 id="lb-title"></h3>
+                    <p id="lb-desc"></p>
+                </div>
+                <a id="lb-wa" href="#" target="_blank" rel="noopener noreferrer" class="lightbox-wa-btn">
+                    <i class="fab fa-whatsapp"></i> Bu Modeli WhatsApp'tan Sor
+                </a>
+            </div>
+        </div>
+    </div>
 
     <footer id="contact">
         <h3>İLETİŞİM</h3>
@@ -367,7 +712,7 @@
         
         <p>
             <i class="fas fa-map-marker-alt"></i> 
-            <a href="https://www.google.com/maps/search/?api=1&query=Alpaslan%2C+Karaman+Cd.+No%3A+416%2FD%2C+42010+Meram%2FKonya" target="_blank" class="footer-address">
+            <a href="https://www.google.com/maps/search/?api=1&query=Alpaslan%2C+Karaman+Cd.+No%3A+416%2FD%2C+42010+Meram%2FKonya" target="_blank" rel="noopener noreferrer" class="footer-address">
                 Alpaslan, Karaman Cd. No: 416/D, 42010 Meram/Konya
             </a>
         </p>
@@ -376,15 +721,15 @@
         <p style="margin-top: 10px;"><i class="fas fa-envelope"></i> <a href="mailto:evamisscicek@gmail.com">evamisscicek@gmail.com</a></p>
         
         <div style="margin-top: 20px; font-size: 1.5rem;">
-            <a href="https://www.instagram.com/evamiss_cicek/" target="_blank" style="margin: 0 10px;"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.tiktok.com/@evamiss_cicek?_r=1&_t=ZS-93NG69H75Nt" target="_blank" style="margin: 0 10px;"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/evamiss_cicek/" target="_blank" rel="noopener noreferrer" style="margin: 0 10px;" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@evamiss_cicek?_r=1&_t=ZS-93NG69H75Nt" target="_blank" rel="noopener noreferrer" style="margin: 0 10px;" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
         </div>
 
         <br>
         <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 20px;">© 2026 Evamiss Çiçek</p>
     </footer>
 
-    <a href="https://wa.me/905073036707" class="float-wa" target="_blank">
+    <a href="https://wa.me/905073036707?text=Merhaba,%20çiçek%20siparişi%20hakkında%20bilgi%20almak%20istiyorum." class="float-wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile iletişime geç">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -392,8 +737,8 @@
     <script>
         // Animasyonları Başlat
         AOS.init({
-            once: true, // Animasyon sadece bir kere çalışsın (sürekli in-çık yapmasın)
-            offset: 100 // Tetikleme mesafesi
+            once: true,
+            offset: 100
         });
 
         // Header Scroll Efekti
@@ -405,6 +750,236 @@
                 header.classList.remove('scrolled');
             }
         });
+
+        // --- KOLEKSİYON VERİLERİ (35 GÜNCEL MODEL) ---
+        var WHATSAPP_NUMBER = '905073036707';
+        var INITIAL_VISIBLE = 12;
+
+        var CATEGORIES = [
+            { id: 'all', label: 'Tümü' },
+            { id: 'isteme', label: 'İsteme & Nişan' },
+            { id: 'kutu', label: 'Kutu & Harfli' },
+            { id: 'butik', label: 'Butik Buketler' },
+            { id: 'mevsim', label: 'Mevsim & Papatya' },
+            { id: 'konsept', label: 'Özel Konsept & Balon' }
+        ];
+
+        var CATEGORY_LABELS = {
+            isteme: 'İsteme & Nişan',
+            kutu: 'Kutu & Harfli',
+            butik: 'Butik Buketler',
+            mevsim: 'Mevsim & Papatya',
+            konsept: 'Özel Konsept & Balon'
+        };
+
+        var COLLECTION = [
+            // Vitrin (İlk 12 seçkin karma model)
+            { code: '08', src: 'images/evamiss-08.jpg', cat: 'isteme', title: 'İsteme Buketi & Söz Çikolatası', desc: 'Beyaz güllerden özel yazılı isteme buketi ve söz çikolatası.' },
+            { code: '20', src: 'images/evamiss-20.jpg', cat: 'kutu', title: 'Baş Harfli Özel Gül Aranjmanı', desc: 'Beyaz güllerle işlenmiş baş harfli dev kırmızı gül tasarımı.' },
+            { code: '01', src: 'images/evamiss-01.jpg', cat: 'isteme', title: 'Zambak & Pudra Gül Buketi', desc: 'Zarif beyaz zambaklar ve pudra güllerden özel tasarım buket.' },
+            { code: '27', src: 'images/evamiss-27.jpg', cat: 'butik', title: 'Mavi & Beyaz Özel Tasarım Buket', desc: 'Mavi zambak ve güllerle göz alıcı modern butik tasarım.' },
+            { code: '21', src: 'images/evamiss-21.jpg', cat: 'konsept', title: 'Balonlu Bebek & Kutlama Konsepti', desc: 'Kişiye özel yazılı şeffaf balonlar ve pembe kutu çiçek seti.' },
+            { code: '25', src: 'images/evamiss-25.jpg', cat: 'isteme', title: 'Pudra Şakayık & Beyaz Gül Buketi', desc: 'Nişan ve söz günlerine özel gösterişli pastel buket.' },
+            { code: '07', src: 'images/evamiss-07.jpg', cat: 'kutu', title: 'Peluş Tavşanlı Kırmızı Gül Kutusu', desc: 'Kalp balonlu ve peluş tavşan detaylı şık kutu tasarım.' },
+            { code: '14', src: 'images/evamiss-14.jpg', cat: 'mevsim', title: 'Ayçiçeği & Mevsim Buketi', desc: 'Enerjik sarı ayçiçekleri ve beyaz mevsim çiçekleri.' },
+            { code: '17', src: 'images/evamiss-17.jpg', cat: 'kutu', title: 'Harfli Kırmızı Gül Kutusu', desc: 'Kişiye özel baş harfli, cipsofilyalı kırmızı gül kutusu.' },
+            { code: '35', src: 'images/evamiss-35.jpg', cat: 'isteme', title: 'Beyaz Lale Buketi', desc: 'Sadeliğin en zarif hali: taze beyaz laleler.' },
+            { code: '24', src: 'images/evamiss-24.jpg', cat: 'butik', title: 'Pastel Pembe & Beyaz Gül Buketi', desc: 'Yoğun cipsofilyalı, zarif pastel gül buketi.' },
+            { code: '15', src: 'images/evamiss-15.jpg', cat: 'mevsim', title: 'Sarı & Beyaz Papatya Buketi', desc: 'Bahar tazeliğini yansıtan dolgun sarı-beyaz papatyalar.' },
+
+            // Koleksiyonun Devamı
+            { code: '02', src: 'images/evamiss-02.jpg', cat: 'butik', title: 'Pembe Zambak & Şakayık Buketi', desc: 'Canlı pembe tonlarda şık butik aranjman.' },
+            { code: '04', src: 'images/evamiss-04.jpg', cat: 'kutu', title: 'Kırmızı Gül Kutu Aranjmanı', desc: 'Cipsofilyalarla çevrili, kalp detaylı kırmızı gül kutusu.' },
+            { code: '05', src: 'images/evamiss-05.jpg', cat: 'konsept', title: 'Hello Kitty & Ayçiçeği Konsepti', desc: 'Peluş, çikolata ve taze çiçeklerle sürpriz hediye kutusu.' },
+            { code: '28', src: 'images/evamiss-28.jpg', cat: 'isteme', title: 'Krem Gül & Beyaz Zambak Buketi', desc: 'Özel günler için zarif beyaz zambak ve krem gül buketi.' },
+            { code: '13', src: 'images/evamiss-13.jpg', cat: 'konsept', title: 'Ayıcıklı Kırmızı Hediye Kutusu', desc: 'Özel günler için peluş ayıcıklı şık kırmızı kutu aranjman.' },
+            { code: '22', src: 'images/evamiss-22.jpg', cat: 'butik', title: 'Mavi Gül & Zambak Buketi', desc: 'Eşsiz mavi-beyaz tonlarda modern özel tasarım buket.' },
+            { code: '33', src: 'images/evamiss-33.jpg', cat: 'isteme', title: 'Beyaz Gül İsteme Buketi', desc: 'Altın kenarlı ambalajda asil beyaz gül buketi.' },
+            { code: '16', src: 'images/evamiss-16.jpg', cat: 'mevsim', title: 'Turuncu Gül & Palmiye Buketi', desc: 'Sıcak turuncu güller ve tropikal palmiye yaprakları.' },
+            { code: '18', src: 'images/evamiss-18.jpg', cat: 'konsept', title: 'Kırmızı Kış & Yeni Yıl Buketi', desc: 'Kırmızı tonlar ve dekoratif detaylarla özel gün buketi.' },
+            { code: '30', src: 'images/evamiss-30.jpg', cat: 'isteme', title: 'Pembe Lale Buketi', desc: 'Zarif pembe laleler ve cipsofilyalarla sade şıklık.' },
+            { code: '26', src: 'images/evamiss-26.jpg', cat: 'mevsim', title: 'Renkli Gül & Palmiye Aranjmanı', desc: 'Kırmızı, beyaz ve turuncu güllerden dolgun mevsim buketi.' },
+            { code: '29', src: 'images/evamiss-29.jpg', cat: 'konsept', title: 'Işıklı Peluş Hediye Kutusu', desc: 'Kalp kutuda peluş oyuncak ve sürpriz ışıklı hediye konsepti.' },
+            { code: '03', src: 'images/evamiss-03.jpg', cat: 'butik', title: 'Kırmızı Ambalajda Pembe Buket', desc: 'Romantik pembe-beyaz çiçeklerin kırmızı ambalajla uyumu.' },
+            { code: '06', src: 'images/evamiss-06.jpg', cat: 'mevsim', title: 'Krem & Papatya Mevsim Buketi', desc: 'Doğal papatyalar ve pastel tonlu taze mevsim çiçekleri.' },
+            { code: '09', src: 'images/evamiss-09.jpg', cat: 'butik', title: 'Pembe & Beyaz Gül Buketi', desc: 'Zarif pembe ambalajda taze pembe ve beyaz güller.' },
+            { code: '10', src: 'images/evamiss-10.jpg', cat: 'konsept', title: 'Ayıcıklı Kırmızı Gül Konsepti', desc: 'Peluş ayıcık ve kırmızı güllerle romantik özel tasarım.' },
+            { code: '11', src: 'images/evamiss-11.jpg', cat: 'butik', title: 'Lila & Pembe Gül Buketi', desc: 'Cipsofilyalı, zarif pembe-lila tonlarda taze gül buketi.' },
+            { code: '12', src: 'images/evamiss-12.jpg', cat: 'butik', title: 'Mavi & Pembe İkili Buket', desc: 'Dikkat çekici mavi ve pastel pembe butik buket tasarımları.' },
+            { code: '19', src: 'images/evamiss-19.jpg', cat: 'kutu', title: 'Özel Harfli Hediye Kutusu', desc: 'Kurdeleli ve gül detaylı, kişiye özel harf kutu tasarımı.' },
+            { code: '23', src: 'images/evamiss-23.jpg', cat: 'mevsim', title: 'Sarı & Mor Mevsim Buketi', desc: 'Canlı sarı ve mor çiçeklerle neşeli mevsim aranjmanı.' },
+            { code: '31', src: 'images/evamiss-31.jpg', cat: 'mevsim', title: 'Pembe Gerbera & Gül Buketi', desc: 'Pembe gerberalar ve güllerle zarif mevsim buketi.' },
+            { code: '32', src: 'images/evamiss-32.jpg', cat: 'konsept', title: 'Balonlu Kutu Çiçek Aranjmanı', desc: 'Şeffaf balon detaylı pembe kutu çiçek tasarımı.' },
+            { code: '34', src: 'images/evamiss-34.jpg', cat: 'butik', title: 'Mavi & Pembe Krizantem Buketi', desc: 'Çift renkli özel krizantemlerle farklı ve şık tasarım.' }
+        ];
+
+        var activeCategory = 'all';
+        var showAll = false;
+        var filteredItems = COLLECTION.slice();
+        var currentLightboxIndex = 0;
+
+        function buildWhatsAppUrl(item) {
+            var msg = "Merhaba, sitenizdeki '" + item.title + "' (Model #" + item.code + ") hakkında fiyat ve bilgi alabilir miyim?";
+            return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+        }
+
+        function getCategoryCount(catId) {
+            if (catId === 'all') return COLLECTION.length;
+            return COLLECTION.filter(function(item) { return item.cat === catId; }).length;
+        }
+
+        function renderFilters() {
+            var bar = document.getElementById('filter-bar');
+            bar.innerHTML = '';
+            CATEGORIES.forEach(function(cat) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'filter-btn' + (activeCategory === cat.id ? ' active' : '');
+                btn.setAttribute('role', 'tab');
+                btn.setAttribute('aria-selected', activeCategory === cat.id ? 'true' : 'false');
+                btn.innerHTML = cat.label + ' <span class="filter-count">' + getCategoryCount(cat.id) + '</span>';
+                btn.addEventListener('click', function() {
+                    activeCategory = cat.id;
+                    showAll = (cat.id !== 'all');
+                    renderFilters();
+                    renderGallery();
+                });
+                bar.appendChild(btn);
+            });
+        }
+
+        function renderGallery() {
+            var grid = document.getElementById('gallery-grid');
+            var moreWrap = document.getElementById('gallery-more-wrap');
+
+            filteredItems = activeCategory === 'all'
+                ? COLLECTION.slice()
+                : COLLECTION.filter(function(item) { return item.cat === activeCategory; });
+
+            var visibleItems = (activeCategory === 'all' && !showAll)
+                ? filteredItems.slice(0, INITIAL_VISIBLE)
+                : filteredItems;
+
+            grid.innerHTML = '';
+
+            visibleItems.forEach(function(item, idx) {
+                var card = document.createElement('article');
+                card.className = 'card';
+                card.innerHTML =
+                    '<div class="card-img-wrap" data-index="' + idx + '">' +
+                        '<img src="' + item.src + '" alt="' + item.title + ' - Evamiss Çiçek Konya Meram" loading="lazy" decoding="async">' +
+                        '<span class="card-badge">' + CATEGORY_LABELS[item.cat] + '</span>' +
+                        '<span class="card-zoom-hint" aria-hidden="true"><i class="fas fa-search-plus"></i></span>' +
+                    '</div>' +
+                    '<div class="card-info">' +
+                        '<h3>' + item.title + '</h3>' +
+                        '<p>' + item.desc + '</p>' +
+                        '<div class="card-actions">' +
+                            '<button type="button" class="btn-card-zoom" data-index="' + idx + '"><i class="fas fa-expand"></i> Büyüt</button>' +
+                            '<a href="' + buildWhatsAppUrl(item) + '" target="_blank" rel="noopener noreferrer" class="btn-card-wa"><i class="fab fa-whatsapp"></i> Fiyat Sor</a>' +
+                        '</div>' +
+                    '</div>';
+
+                card.querySelector('.card-img-wrap').addEventListener('click', function() {
+                    openLightbox(idx);
+                });
+                card.querySelector('.btn-card-zoom').addEventListener('click', function() {
+                    openLightbox(idx);
+                });
+
+                grid.appendChild(card);
+            });
+
+            // "Daha Fazla Göster" butonu sadece 'Tümü' sekmesinde
+            moreWrap.innerHTML = '';
+            if (activeCategory === 'all' && filteredItems.length > INITIAL_VISIBLE) {
+                var remaining = filteredItems.length - INITIAL_VISIBLE;
+                var moreBtn = document.createElement('button');
+                moreBtn.type = 'button';
+                moreBtn.className = 'btn-show-more';
+                if (!showAll) {
+                    moreBtn.innerHTML = '<i class="fas fa-images"></i> Tüm Koleksiyonu Gör (+' + remaining + ' Model Daha)';
+                } else {
+                    moreBtn.innerHTML = '<i class="fas fa-chevron-up"></i> Daha Az Göster';
+                }
+                moreBtn.addEventListener('click', function() {
+                    showAll = !showAll;
+                    renderGallery();
+                    if (!showAll) {
+                        document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+                moreWrap.appendChild(moreBtn);
+            }
+        }
+
+        // --- LIGHTBOX İŞLEMLERİ ---
+        var lightboxEl = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lb-img');
+        var lbMetaTop = document.getElementById('lb-meta-top');
+        var lbTitle = document.getElementById('lb-title');
+        var lbDesc = document.getElementById('lb-desc');
+        var lbWa = document.getElementById('lb-wa');
+
+        function updateLightboxContent() {
+            var item = filteredItems[currentLightboxIndex];
+            if (!item) return;
+            lbImg.src = item.src;
+            lbImg.alt = item.title + ' - Evamiss Çiçek Konya';
+            lbMetaTop.textContent = CATEGORY_LABELS[item.cat] + '  •  Model #' + item.code + '  (' + (currentLightboxIndex + 1) + ' / ' + filteredItems.length + ')';
+            lbTitle.textContent = item.title;
+            lbDesc.textContent = item.desc;
+            lbWa.href = buildWhatsAppUrl(item);
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            lightboxEl.classList.add('open');
+            document.body.classList.add('no-scroll');
+        }
+
+        function closeLightbox() {
+            lightboxEl.classList.remove('open');
+            document.body.classList.remove('no-scroll');
+        }
+
+        function stepLightbox(delta) {
+            if (!filteredItems.length) return;
+            currentLightboxIndex = (currentLightboxIndex + delta + filteredItems.length) % filteredItems.length;
+            updateLightboxContent();
+        }
+
+        document.getElementById('lb-close').addEventListener('click', closeLightbox);
+        document.getElementById('lb-prev').addEventListener('click', function(e) { e.stopPropagation(); stepLightbox(-1); });
+        document.getElementById('lb-next').addEventListener('click', function(e) { e.stopPropagation(); stepLightbox(1); });
+        lightboxEl.addEventListener('click', function(e) {
+            if (e.target === lightboxEl) closeLightbox();
+        });
+
+        // Klavye kısayolları
+        document.addEventListener('keydown', function(e) {
+            if (!lightboxEl.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+
+        // Mobil kaydırma (swipe) desteği
+        var touchStartX = 0;
+        lightboxEl.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        lightboxEl.addEventListener('touchend', function(e) {
+            var dx = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(dx) > 45) {
+                stepLightbox(dx < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
+        // Başlat
+        renderFilters();
+        renderGallery();
     </script>
 </body>
 </html>
