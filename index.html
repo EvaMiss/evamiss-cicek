@@ -76,7 +76,7 @@
             --text-muted: #666;
         }
 
-        html { scroll-behavior: smooth; } /* Yumuşak Kaydırma */
+        html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; overflow-x: clip; } /* Yumuşak Kaydırma */
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
@@ -85,7 +85,9 @@
             color: var(--text-dark); 
             line-height: 1.6; 
             background-color: var(--bg-color); 
-            overflow-x: hidden; /* Yatay taşmayı engelle */
+            max-width: 100%;
+            overflow-x: hidden;
+            overflow-x: clip; /* Yatay taşmayı engelle */
         }
 
         body.no-scroll { overflow: hidden; }
@@ -193,7 +195,7 @@
         }
 
         /* BÖLÜMLER GENEL */
-        section { padding: 5rem 8%; }
+        section { padding: 5rem 8%; overflow-x: clip; }
 
         /* HAKKIMIZDA */
         .about-container { display: flex; align-items: center; gap: 4rem; max-width: 1200px; margin: 0 auto; }
@@ -550,12 +552,22 @@
         /* MOBİL UYUMLULUK */
         @media (max-width: 768px) {
             section { padding: 3.5rem 5%; }
-            .hero { background-position: center; background-attachment: scroll; }
-            .hero h1 { font-size: 1.2rem; }
+            .hero {
+                margin-top: 58px;
+                height: clamp(440px, 128vw, 560px);
+                padding: 0 1rem 32px;
+                background-position: 42% center;
+                background-size: cover;
+                background-attachment: scroll;
+            }
+            .hero h1 { font-size: 1.05rem; letter-spacing: 1.4px; margin-bottom: 1.1rem; line-height: 1.4; }
+            .btn-whatsapp { padding: 13px 26px; font-size: 0.88rem; letter-spacing: 0.5px; white-space: nowrap; }
+            .float-wa { width: 52px; height: 52px; bottom: 20px; right: 20px; font-size: 26px; }
             nav { display: none; }
             .logo { margin-right: auto; font-size: 1.2rem; }
             .social-icons { margin-left: auto; }
             .about-container { flex-direction: column; gap: 2.5rem; }
+            .about-img { width: 100%; padding-right: 10px; }
             .about-img img { box-shadow: 10px 10px 0px var(--primary-color); }
             .gallery-header h2 { font-size: 1.8rem; }
             .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
@@ -626,10 +638,10 @@
 
     <section id="about" style="background-color: white;">
         <div class="about-container">
-            <div class="about-img" data-aos="fade-right" data-aos-duration="1000">
+            <div class="about-img" data-aos="fade-up" data-aos-duration="800">
                 <img src="foto6.jpg" alt="Evamiss Çiçek Konya Meram çiçekçi mağazası" loading="lazy">
             </div>
-            <div class="about-text" data-aos="fade-left" data-aos-duration="1000">
+            <div class="about-text" data-aos="fade-up" data-aos-duration="800">
                 <h2>Hakkımızda</h2>
                 <br>
                 <p>
