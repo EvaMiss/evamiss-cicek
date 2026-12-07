@@ -177,7 +177,7 @@
 
         /* SABİT WHATSAPP BUTONU (Pulse Efekti) */
         .float-wa {
-            position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px;
+            position: fixed; width: 60px; height: 60px; bottom: 72px; right: 24px;
             background-color: var(--whatsapp-green); color: #FFF; border-radius: 50px;
             text-align: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); z-index: 100;
             display: flex; align-items: center; justify-content: center;
@@ -313,19 +313,6 @@
         }
         .card:hover .card-img-wrap img { transform: scale(1.06); }
 
-        .card-badge {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(255, 255, 255, 0.92);
-            color: var(--text-dark);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            padding: 4px 10px;
-            border-radius: 50px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
         .card-zoom-hint {
             position: absolute;
             right: 12px;
@@ -374,30 +361,12 @@
             padding-top: 0.5rem;
             border-top: 1px solid rgba(0, 0, 0, 0.05);
         }
-        .btn-card-zoom {
-            background: transparent;
-            border: 1px solid rgba(44, 62, 80, 0.2);
-            color: var(--text-dark);
-            padding: 7px 14px;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.25s;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .btn-card-zoom:hover {
-            border-color: var(--primary-color);
-            color: var(--primary-color);
-        }
         .btn-card-wa {
             background: var(--whatsapp-green);
             color: white;
-            padding: 7px 15px;
+            padding: 9px 22px;
             border-radius: 50px;
-            font-size: 0.82rem;
+            font-size: 0.86rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
@@ -593,7 +562,7 @@
             .card-info h3 { font-size: 0.95rem; }
             .card-info p { font-size: 0.78rem; margin-bottom: 0.7rem; }
             .card-actions { flex-direction: column; gap: 0.45rem; }
-            .btn-card-zoom, .btn-card-wa { width: 100%; justify-content: center; padding: 7px 10px; font-size: 0.78rem; }
+            .btn-card-wa { width: 100%; justify-content: center; padding: 8px 12px; font-size: 0.8rem; }
             .card-zoom-hint { display: none; }
             .filter-btn { padding: 0.48rem 0.9rem; font-size: 0.82rem; }
             .lightbox { padding: 1rem; }
@@ -868,22 +837,17 @@
                 card.innerHTML =
                     '<div class="card-img-wrap" data-index="' + idx + '">' +
                         '<img src="' + item.src + '" alt="' + item.title + ' - Evamiss Çiçek Konya Meram" loading="lazy" decoding="async">' +
-                        '<span class="card-badge">' + CATEGORY_LABELS[item.cat] + '</span>' +
                         '<span class="card-zoom-hint" aria-hidden="true"><i class="fas fa-search-plus"></i></span>' +
                     '</div>' +
                     '<div class="card-info">' +
                         '<h3>' + item.title + '</h3>' +
                         '<p>' + item.desc + '</p>' +
                         '<div class="card-actions">' +
-                            '<button type="button" class="btn-card-zoom" data-index="' + idx + '"><i class="fas fa-expand"></i> Büyüt</button>' +
                             '<a href="' + buildWhatsAppUrl(item) + '" target="_blank" rel="noopener noreferrer" class="btn-card-wa"><i class="fab fa-whatsapp"></i> Fiyat Sor</a>' +
                         '</div>' +
                     '</div>';
 
                 card.querySelector('.card-img-wrap').addEventListener('click', function() {
-                    openLightbox(idx);
-                });
-                card.querySelector('.btn-card-zoom').addEventListener('click', function() {
                     openLightbox(idx);
                 });
 
